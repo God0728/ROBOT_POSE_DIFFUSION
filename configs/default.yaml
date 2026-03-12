@@ -1,0 +1,98 @@
+# =============================================================================
+# Robot Pose Diffusion - Default Configuration
+# =============================================================================
+
+# --- Data ---
+data:
+  # Each end-effector: 3D position + 4D quaternion (wxyz) = 7D
+  pose_dim: 7
+  # Number of end-effectors: left_foot, right_foot, left_hand, right_hand
+  num_effectors: 4
+  # Total pose dimension: 4 * 7 = 28
+  total_pose_dim: 28
+  # Contact flags dimension: 4 (one bool per effector)
+  contact_dim: 4
+  # Effector names (ordering convention)
+  effector_names:
+    - left_foot
+    - right_foot
+    - left_hand
+    - right_hand
+
+# --- Diffusion ---
+diffusion:
+  # Number of diffusion timesteps
+  num_timesteps: 1000
+  # Beta schedule type: "linear", "cosine"
+  beta_schedule: "cosine"
+  # Beta range for linear schedule
+  beta_start: 0.0001
+  beta_end: 0.02
+  # Cosine schedule offset
+  cosine_s: 0.008
+
+# --- Model ---
+model:
+  # Denoiser architecture: "transformer", "mlp"
+  architecture: "transformer"
+  # Hidden dimension
+  hidden_dim: 256
+  # Number of transformer layers / MLP blocks
+  num_layers: 6
+  # Number of attention heads (transformer only)
+  num_heads: 8
+  # Dropout rate
+  dropout: 0.1
+  # Time embedding dimension
+  time_embed_dim: 128
+  # Contact embedding dimension
+  contact_embed_dim: 64
+  # Whether to use sinusoidal time embeddings
+  sinusoidal_time_embed: true
+
+# --- Training ---
+training:
+  # Batch size
+  batch_size: 256
+  # Learning rate
+  learning_rate: 0.0001
+  # Weight decay
+  weight_decay: 0.0001
+  # Number of training epochs
+  num_epochs: 1000
+  # LR scheduler: "cosine", "step", "none"
+  lr_scheduler: "cosine"
+  # Warmup steps
+  warmup_steps: 500
+  # EMA decay
+  ema_decay: 0.9999
+  # Gradient clipping
+  grad_clip: 1.0
+  # Classifier-free guidance: probability of dropping condition during training
+  cfg_drop_prob: 0.1
+  # Log interval (steps)
+  log_interval: 100
+  # Save interval (epochs)
+  save_interval: 50
+  # Validation interval (epochs)
+  val_interval: 10
+
+# --- Sampling ---
+sampling:
+  # Sampler type: "ddpm", "ddim"
+  sampler: "ddim"
+  # DDIM steps (only for ddim sampler)
+  ddim_steps: 50
+  # DDIM eta (0 = deterministic, 1 = DDPM)
+  ddim_eta: 0.0
+  # Classifier-free guidance scale (1.0 = no guidance)
+  guidance_scale: 3.0
+  # Number of samples to generate
+  num_samples: 64
+
+# --- Paths ---
+paths:
+  data_dir: "./data"
+  checkpoint_dir: "./checkpoints"
+  log_dir: "./logs"
+  output_dir: "./outputs"

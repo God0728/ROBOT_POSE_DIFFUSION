@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+
+# Build and test artifacts
+.pytest_cache/
+.mypy_cache/
+
+# Training artifacts and generated outputs
+checkpoints/
+outputs/
+
+# Optional local data artifacts
+*.log
